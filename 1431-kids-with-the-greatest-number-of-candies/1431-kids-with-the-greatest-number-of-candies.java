@@ -1,15 +1,16 @@
 class Solution {
     public List<Boolean> kidsWithCandies(int[] candies, int extraCandies) {
-        int max = 0;
-        for(int i=0;i<candies.length;i++){
-            if(candies[i]>max){
-                max=candies[i];
+        int sum = 0;
+        for(int candy:candies){
+            if(candy>sum){
+                sum = candy;
             }
         }
-        ArrayList<Boolean> ext = new ArrayList<>();
-        for(int i=0;i<candies.length;i++){
-            ext.add(candies[i]+extraCandies>=max);
+        List<Boolean> result = new ArrayList<>(candies.length);
+
+        for(int candy : candies){
+            result.add(candy+extraCandies>=sum);
         }
-        return ext;
+        return result;
     }
 }
